@@ -1,0 +1,1685 @@
+
+
+<!doctype html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>WORD LAB 2.0 | 現代文語句マスター</title>
+
+<style>
+
+:root{
+
+  color-scheme:light dark;
+
+  --bg:#f1f4f9;
+
+  --card:#fff;
+
+  --ink:#172b46;
+
+  --muted:#586b83;
+
+  --line:#dbe3ed;
+
+  --accent:#3158c8;
+
+  --soft:#edf2ff;
+
+  --ok:#176b45;
+
+  --good:#e5f7ed;
+
+  --ng:#a92842;
+
+  --bad:#fff0f3;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  background:var(--bg);
+
+  color:var(--ink);
+
+  font:16px/1.65 system-ui,sans-serif;
+
+}
+
+main{
+
+  max-width:850px;
+
+  margin:auto;
+
+  padding:24px 16px 50px;
+
+}
+
+h1{
+
+  font-size:clamp(28px,6vw,40px);
+
+  line-height:1.2;
+
+  margin:5px 0;
+
+}
+
+h2{font-size:21px;margin:0 0 12px}
+
+p{margin:8px 0}
+
+small,.muted{
+
+  color:var(--muted);
+
+  font-size:13px;
+
+}
+
+.brand{
+
+  font-size:12px;
+
+  font-weight:800;
+
+  letter-spacing:.16em;
+
+  color:var(--accent);
+
+}
+
+.card{
+
+  background:var(--card);
+
+  border:1px solid var(--line);
+
+  border-radius:20px;
+
+  padding:20px;
+
+  margin:14px 0;
+
+  box-shadow:0 5px 20px #182b4510;
+
+}
+
+.row{
+
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+  align-items:center;
+
+}
+
+.row>*{flex:1}
+
+.grid{
+
+  display:grid;
+
+  grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:12px;
+
+}
+
+.stats{
+
+  display:grid;
+
+  grid-template-columns:repeat(3,minmax(0,1fr));
+
+  gap:8px;
+
+}
+
+.stat{
+
+  background:var(--soft);
+
+  border-radius:12px;
+
+  padding:12px 5px;
+
+  text-align:center;
+
+}
+
+.stat b{
+
+  display:block;
+
+  font-size:24px;
+
+  line-height:1.3;
+
+  font-variant-numeric:tabular-nums;
+
+}
+
+label{
+
+  display:block;
+
+  font-size:13px;
+
+  font-weight:700;
+
+  margin-bottom:5px;
+
+}
+
+button,select,input{
+
+  font:inherit;
+
+  color:inherit;
+
+  background:var(--card);
+
+  border:1px solid var(--line);
+
+  border-radius:12px;
+
+  padding:11px 13px;
+
+}
+
+button{
+
+  cursor:pointer;
+
+  font-weight:700;
+
+  touch-action:manipulation;
+
+}
+
+button:disabled{
+
+  cursor:default;
+
+  opacity:.5;
+
+}
+
+button:focus-visible,
+
+select:focus-visible,
+
+input:focus-visible{
+
+  outline:3px solid #8ba8ff;
+
+  outline-offset:2px;
+
+}
+
+select,input{width:100%}
+
+.primary{
+
+  background:var(--accent);
+
+  color:white;
+
+  border-color:var(--accent);
+
+}
+
+.full{width:100%;margin-top:12px}
+
+.prompt{
+
+  font-size:clamp(21px,4vw,30px);
+
+  font-weight:750;
+
+  margin:14px 0 22px;
+
+  overflow-wrap:anywhere;
+
+}
+
+.choices{display:grid;gap:10px}
+
+.choice{
+
+  display:flex;
+
+  gap:12px;
+
+  align-items:center;
+
+  text-align:left;
+
+  min-height:62px;
+
+  font-weight:550;
+
+}
+
+.choice:not(:disabled):hover{
+
+  border-color:var(--accent);
+
+  background:var(--soft);
+
+}
+
+.choice:disabled{opacity:1}
+
+.letter{
+
+  flex:0 0 34px;
+
+  height:34px;
+
+  display:grid;
+
+  place-items:center;
+
+  background:var(--soft);
+
+  border-radius:9px;
+
+  font-weight:800;
+
+}
+
+.good{
+
+  background:var(--good)!important;
+
+  color:var(--ok);
+
+  border-color:var(--ok);
+
+}
+
+.bad{
+
+  background:var(--bad)!important;
+
+  color:var(--ng);
+
+  border-color:var(--ng);
+
+}
+
+.feedback{
+
+  padding:14px;
+
+  border:1px solid var(--line);
+
+  border-radius:12px;
+
+  margin-top:14px;
+
+  white-space:pre-wrap;
+
+}
+
+progress{
+
+  display:block;
+
+  width:100%;
+
+  height:10px;
+
+  accent-color:var(--accent);
+
+  margin:15px 0;
+
+}
+
+.big{
+
+  font-size:50px;
+
+  line-height:1.2;
+
+  font-weight:800;
+
+  color:var(--accent);
+
+}
+
+.item{
+
+  border-top:1px solid var(--line);
+
+  padding:12px 0;
+
+}
+
+.item b{display:block}
+
+.tag{font-size:12px;color:var(--muted)}
+
+[hidden]{display:none!important}
+
+@media(max-width:480px){
+
+  main{padding:18px 12px 40px}
+
+  .card{padding:15px}
+
+  .stat b{font-size:21px}
+
+  .row>*{flex-basis:100%}
+
+}
+
+@media(prefers-color-scheme:dark){
+
+  :root{
+
+    --bg:#101722;
+
+    --card:#192332;
+
+    --ink:#e8eef8;
+
+    --muted:#b0bfd2;
+
+    --line:#344459;
+
+    --accent:#5274dc;
+
+    --soft:#24344e;
+
+    --ok:#a1e9bf;
+
+    --good:#163b2d;
+
+    --ng:#ffb4c2;
+
+    --bad:#48232e;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+<header>
+
+  <div class="brand">
+
+    WORD LAB / STUDY EDITION 2.0
+
+  </div>
+
+  <h1>現代文 語句マスター</h1>
+
+  <p class="muted">
+
+    基本語・哲学／思想｜No.23–67｜全45語
+
+  </p>
+
+</header>
+
+<!-- 学習ダッシュボード -->
+
+<section class="card">
+
+  <h2>学習ダッシュボード</h2>
+
+  <div class="stats">
+
+    <div class="stat">
+
+      <small>習得済み</small>
+
+      <b id="mastered">0/45</b>
+
+    </div>
+
+    <div class="stat">
+
+      <small>累計正答率</small>
+
+      <b id="accuracy">—</b>
+
+    </div>
+
+    <div class="stat">
+
+      <small>苦手語句</small>
+
+      <b id="weak">0</b>
+
+    </div>
+
+  </div>
+
+  <progress id="masterbar" max="45" value="0"
+
+    aria-label="習得済み語句"></progress>
+
+  <p class="muted" id="storage" role="status"></p>
+
+  <p class="muted" id="summary"></p>
+
+</section>
+
+<!-- 出題設定 -->
+
+<section class="card">
+
+  <h2>出題設定</h2>
+
+  <div class="grid">
+
+    <div>
+
+      <label for="mode">モード</label>
+
+      <select id="mode">
+
+        <option value="0">意味 → 語句</option>
+
+        <option value="1">語句 → 意味</option>
+
+        <option value="2">ミックス</option>
+
+      </select>
+
+    </div>
+
+    <div>
+
+      <label for="range">範囲</label>
+
+      <select id="range">
+
+        <option value="all">全45語</option>
+
+        <option value="basic">基本語 23–44</option>
+
+        <option value="philo">哲学・思想 45–67</option>
+
+      </select>
+
+    </div>
+
+    <div>
+
+      <label for="count">問題数</label>
+
+      <select id="count">
+
+        <option value="10">10問</option>
+
+        <option value="20">20問</option>
+
+        <option value="all">対象全問</option>
+
+      </select>
+
+    </div>
+
+    <div>
+
+      <label for="filter">学習方法</label>
+
+      <select id="filter">
+
+        <option value="all">通常ランダム</option>
+
+        <option value="weak">苦手語句</option>
+
+        <option value="unseen">未学習の語句</option>
+
+        <option value="priority">未習得優先</option>
+
+      </select>
+
+    </div>
+
+  </div>
+
+  <button id="start" class="primary full">
+
+    学習を開始
+
+  </button>
+
+  <p id="notice" class="muted" role="status"></p>
+
+</section>
+
+<!-- クイズ画面 -->
+
+<section id="game" class="card" hidden>
+
+  <div class="stats">
+
+    <div class="stat">
+
+      <small>進捗</small>
+
+      <b id="position"></b>
+
+    </div>
+
+    <div class="stat">
+
+      <small>正解</small>
+
+      <b id="score"></b>
+
+    </div>
+
+    <div class="stat">
+
+      <small>連続正解</small>
+
+      <b id="streak"></b>
+
+    </div>
+
+  </div>
+
+  <progress id="bar" max="1" value="0"
+
+    aria-label="回答済み問題数"></progress>
+
+  <small id="direction"></small>
+
+  <div id="prompt" class="prompt"></div>
+
+  <div id="choices" class="choices"></div>
+
+  <div id="feedback" class="feedback"
+
+    role="status" hidden></div>
+
+  <button id="next" class="primary full" disabled>
+
+    次の問題
+
+  </button>
+
+  <p class="muted">
+
+    キーボード：1〜4で回答、Enterで次へ
+
+  </p>
+
+</section>
+
+<!-- 結果画面 -->
+
+<section id="result" class="card" hidden>
+
+  <small>SESSION COMPLETE</small>
+
+  <h2>学習結果</h2>
+
+  <div id="finalScore" class="big"></div>
+
+  <p id="resultText"></p>
+
+  <div class="row">
+
+    <button id="retry" class="primary">
+
+      同じ語句を再挑戦
+
+    </button>
+
+    <button id="review">
+
+      間違いだけ復習
+
+    </button>
+
+  </div>
+
+  <div id="reviewList"></div>
+
+</section>
+
+<!-- 用語集 -->
+
+<details class="card">
+
+  <summary>
+
+    <strong>全45語の習熟度・用語集</strong>
+
+  </summary>
+
+  <p>
+
+    <input id="search" type="search"
+
+      placeholder="語句・意味・番号で検索"
+
+      aria-label="語句検索">
+
+  </p>
+
+  <div id="dictionary"></div>
+
+</details>
+
+<!-- データ管理 -->
+
+<details class="card">
+
+  <summary>
+
+    <strong>学習履歴・データ管理</strong>
+
+  </summary>
+
+  <div id="history"></div>
+
+  <div class="row">
+
+    <button id="export">記録をバックアップ</button>
+
+    <button id="reset">学習記録をリセット</button>
+
+  </div>
+
+  <p class="muted">
+
+    記録は利用者ごとのブラウザ内に保存されます。
+
+    端末間同期はありません。
+
+    履歴削除やプライベート閲覧で消えることがあります。
+
+  </p>
+
+</details>
+
+<footer class="muted">
+
+  教材の見出し語45語を収録。
+
+  意味は教材の内容に沿った学習用の言い換えです。
+
+  習得済み＝両モードで各2回以上連続正解。
+
+  外部サービスへの学習データ送信はありません。
+
+</footer>
+
+</main>
+
+<script>
+
+'use strict';
+
+// ========================================
+
+// 重要語句データベース 全45語
+
+// ========================================
+
+const W=[
+
+[23,'顕在','外から見て分かる状態で、明確に表面化していること。'],
+
+[24,'潜在','表面には出ていないが、内部に隠れて存在していること。'],
+
+[25,'自律','自分で決めた規則や基準に従って行動すること。'],
+
+[26,'他律','他人からの指示や命令に従って行動すること。'],
+
+[27,'逆説（パラドックス）','常識に反するように見えて真実を示す表現。また、矛盾を含む表現。'],
+
+[28,'アイロニー（イロニー・皮肉）','遠回しに相手を批判すること。また、意図と反対の結果になること。'],
+
+[29,'ジレンマ','対立する二つの事柄の間で、どちらも選びにくくなる状態。'],
+
+[30,'ダブルバインド（二重拘束）','食い違う二つのメッセージを同時に受け、対応できなくなる状態。'],
+
+[31,'矛盾','つじつまが合わないこと。また、相反する判断が同時に成立すること。'],
+
+[32,'背理','道理や論理に反すること。評論では自己矛盾を指すこともある。'],
+
+[33,'一義（的）','意味が一つに定まっていること。また、根本となること。'],
+
+[34,'多義（的・性）','複数の意味があり、さまざまな解釈が可能であること。'],
+
+[35,'両義（的・性）','互いに相反する二通りの意味として解釈できること。'],
+
+[36,'一元','物事を成り立たせる根本の原理が一つだけであること。'],
+
+[37,'二元','物事が性質の異なる二つの要素によって成り立つこと。'],
+
+[38,'多元','物事がいくつもの要素によって成り立つこと。'],
+
+[39,'アナログ','情報を切れ目なく変化する量や形によって表現する方式。'],
+
+[40,'デジタル','情報を数字や文字などの区切られた信号で表す方式。'],
+
+[41,'命題','真か偽かを判断できる文。また、与えられた課題。'],
+
+[42,'敷衍','説明の範囲を広げたり具体例を加えたりして理解しやすくすること。'],
+
+[43,'規範','社会や集団の一員が行動するうえで守るべき基準。暗黙のルールも含む。'],
+
+[44,'倫理','共同体で守るべき道理。また、よりよく生きるための内面的な行動基準。'],
+
+[45,'自己','自分自身を自分で捉えたもの。'],
+
+[46,'他者','自分とは異質で、自分の理解だけでは捉えきれない存在。'],
+
+[47,'主体','行動する側、つまり対象に働きかける側の存在。'],
+
+[48,'主観','外の世界を捉える側の意識や、個人独自の考え方・感じ方。'],
+
+[49,'客体','行動の対象となり、働きかけを受ける側の存在。'],
+
+[50,'客観','認識の対象。また、個人差によらず共通して認められる見方。'],
+
+[51,'理性','感覚や感情に頼るのではなく、筋道を立てて考える力。'],
+
+[52,'感性','外部の刺激を感覚によって受け止める力。また、感じ取る性質。'],
+
+[53,'ロゴス','言葉、論理、理性、比例などを表すギリシア語。'],
+
+[54,'パトス','他から働きかけを受けること、苦しみ、情熱などを表すギリシア語。'],
+
+[55,'実体','物事の本当の姿や正体。また、他に依存せずそれ自身で存在するもの。'],
+
+[56,'物心二元論（心身二元論）','精神と物体（身体）を別の種類の存在とする考え方。'],
+
+[57,'独我論','実在するのは自分の自我だけで、外界や他人も自分の意識内の存在だとする立場。'],
+
+[58,'間主観性（共同主観性）','自分と他人が共通の世界を経験しているはずだという確信。'],
+
+[59,'身体','人間のからだ。近代哲学では物体と同様に扱われ、精神と対比されてきたもの。'],
+
+[60,'間身体性','人と人の身体的な感覚が互いに通じ合い、共有されること。'],
+
+[61,'感情','物事に接して生まれる、喜怒哀楽、好き嫌い、快・不快などの気持ち。'],
+
+[62,'情動','心拍や表情など、身体の変化も伴う心の動き。'],
+
+[63,'知覚','感覚器官を通じて、外の世界の事物や現象を認識すること。'],
+
+[64,'感覚','色や音、味、温度、痛みなど、感覚器官を通して得られる印象や感じ。'],
+
+[65,'自由意志','他から強制されず、自分の行動を自覚して選び決められる意志。'],
+
+[66,'決定論','人間の行動を含む世界のすべての出来事が前もって決まっているとする考え方。'],
+
+[67,'責任','自分が果たすべき任務。また、行動の結果として引き受けるべき不利益や非難。']
+
+];
+
+const $=id=>document.getElementById(id);
+
+const key='wordlab.jp.v2';
+
+const get=id=>W.find(w=>w[0]===id);
+
+// ========================================
+
+// ブラウザ内データ保存
+
+// ========================================
+
+const fresh=()=>({
+
+  records:{},
+
+  history:[],
+
+  best:0,
+
+  settings:{
+
+    mode:'0',
+
+    range:'all',
+
+    count:'10',
+
+    filter:'all'
+
+  },
+
+  session:null
+
+});
+
+let data=fresh();
+
+let saved=true;
+
+try{
+
+  const raw=localStorage.getItem(key);
+
+  if(raw)data=JSON.parse(raw);
+
+}catch(e){
+
+  saved=false;
+
+  data=fresh();
+
+}
+
+function save(){
+
+  try{
+
+    localStorage.setItem(key,JSON.stringify(data));
+
+    saved=true;
+
+  }catch(e){
+
+    saved=false;
+
+  }
+
+  $('storage').textContent=saved
+
+    ?'● ブラウザ内に自動保存'
+
+    :'保存できません。このタブ内のみ記録します。';
+
+}
+
+// ========================================
+
+// 習熟度管理
+
+// ========================================
+
+function rec(id,m){
+
+  return data.records[id+'-'+m]||
+
+    {n:0,c:0,run:0};
+
+}
+
+function mastered(id){
+
+  return [0,1].every(m=>rec(id,m).run>=2);
+
+}
+
+function weak(id){
+
+  return [0,1].some(m=>{
+
+    const r=rec(id,m);
+
+    return r.n>r.c&&r.run<2;
+
+  });
+
+}
+
+function unseen(id){
+
+  return [0,1].every(m=>rec(id,m).n===0);
+
+}
+
+function shuffle(a){
+
+  a=[...a];
+
+  for(let i=a.length-1;i>0;i--){
+
+    let j=Math.floor(Math.random()*(i+1));
+
+    [a[i],a[j]]=[a[j],a[i]];
+
+  }
+
+  return a;
+
+}
+
+// 似ている語句を選択肢に優先使用
+
+const groups=[
+
+  [23,24],
+
+  [25,26,65,66,67],
+
+  [27,28,29,30],
+
+  [31,32],
+
+  [33,34,35],
+
+  [36,37,38],
+
+  [39,40],
+
+  [41,42],
+
+  [43,44],
+
+  [45,46,47,48,49,50],
+
+  [51,52,53,54],
+
+  [55,56,59],
+
+  [57,58,60],
+
+  [61,62,63,64]
+
+];
+
+function options(id){
+
+  const near=new Set(
+
+    groups.filter(g=>g.includes(id)).flat()
+
+  );
+
+  let a=shuffle(
+
+    W.filter(w=>w[0]!==id&&near.has(w[0]))
+
+      .map(w=>w[0])
+
+  ).slice(0,2);
+
+  return shuffle([
+
+    id,
+
+    ...a,
+
+    ...shuffle(
+
+      W.map(w=>w[0])
+
+       .filter(x=>x!==id&&!a.includes(x))
+
+    ).slice(0,3-a.length)
+
+  ]);
+
+}
+
+function node(tag,text,cls){
+
+  let n=document.createElement(tag);
+
+  n.textContent=text;
+
+  if(cls)n.className=cls;
+
+  return n;
+
+}
+
+// ========================================
+
+// ダッシュボード・用語集
+
+// ========================================
+
+function dashboard(){
+
+  const rs=Object.values(data.records);
+
+  const n=rs.reduce((a,r)=>a+r.n,0);
+
+  const c=rs.reduce((a,r)=>a+r.c,0);
+
+  const m=W.filter(w=>mastered(w[0])).length;
+
+  $('mastered').textContent=m+'/45';
+
+  $('masterbar').value=m;
+
+  $('accuracy').textContent=n
+
+    ?Math.round(c/n*100)+'%':'—';
+
+  $('weak').textContent=
+
+    W.filter(w=>weak(w[0])).length;
+
+  $('summary').textContent=
+
+    `累計 ${n} 回答 ／ 完了 ${data.history.length} セット（保存履歴） ／ 最高連続 ${data.best} 問`;
+
+  dictionary();
+
+  history();
+
+  save();
+
+}
+
+function dictionary(){
+
+  let q=$('search').value.trim().toLowerCase();
+
+  $('dictionary').replaceChildren();
+
+  for(const [id,word,def] of W){
+
+    if(!(`${id} ${word} ${def}`
+
+      .toLowerCase().includes(q)))continue;
+
+    let el=node('div','','item');
+
+    let status=mastered(id)?'習得済み':
+
+      weak(id)?'要復習':
+
+      unseen(id)?'未学習':'学習中';
+
+    el.append(
+
+      node('b',`No.${id} ${word}`),
+
+      node('div',def),
+
+      node('div',
+
+        `${status} ｜ 意味→語句 ${rec(id,0).c}/${rec(id,0).n} ｜ 語句→意味 ${rec(id,1).c}/${rec(id,1).n}`,
+
+        'tag')
+
+    );
+
+    $('dictionary').append(el);
+
+  }
+
+}
+
+function history(){
+
+  $('history').replaceChildren();
+
+  if(!data.history.length){
+
+    $('history').append(
+
+      node('p','まだ履歴はありません。','muted')
+
+    );
+
+  }
+
+  for(const h of data.history.slice(0,20)){
+
+    $('history').append(
+
+      node('div',
+
+        `${new Date(h.date).toLocaleString('ja-JP')} ｜ ${h.score}/${h.total}問正解`,
+
+        'item')
+
+    );
+
+  }
+
+}
+
+const settings=()=>Object.fromEntries(
+
+  ['mode','range','count','filter']
+
+  .map(id=>[id,$(id).value])
+
+);
+
+// ========================================
+
+// クイズ開始
+
+// ========================================
+
+function start(ids=null){
+
+  const cfg=settings();
+
+  let pool=W.filter(w=>
+
+    cfg.range==='all'||
+
+    (cfg.range==='basic'?w[0]<=44:w[0]>=45)
+
+  ).map(w=>w[0]);
+
+  if(!ids){
+
+    if(cfg.filter==='weak'){
+
+      pool=pool.filter(weak);
+
+    }
+
+    if(cfg.filter==='unseen'){
+
+      pool=pool.filter(unseen);
+
+    }
+
+    pool=shuffle(pool);
+
+    if(cfg.filter==='priority'){
+
+      pool.sort((a,b)=>
+
+        Number(mastered(a))-Number(mastered(b))
+
+      );
+
+    }
+
+    ids=pool.slice(
+
+      0,
+
+      cfg.count==='all'
+
+        ?pool.length:Number(cfg.count)
+
+    );
+
+  }else{
+
+    ids=shuffle(ids);
+
+  }
+
+  if(!ids.length){
+
+    $('notice').textContent=
+
+      '対象の語句がありません。設定を変更してください。';
+
+    return;
+
+  }
+
+  if(data.session&&!data.session.done&&
+
+    !confirm('途中のクイズを終了して新しく始めますか？ 回答済みの成績は残ります。')){
+
+    return;
+
+  }
+
+  data.settings=cfg;
+
+  data.session={
+
+    qs:ids.map(id=>({
+
+      id,
+
+      m:cfg.mode==='2'
+
+        ?Math.floor(Math.random()*2)
+
+        :Number(cfg.mode),
+
+      opts:options(id),
+
+      answer:null
+
+    })),
+
+    i:0,
+
+    score:0,
+
+    run:0,
+
+    best:0,
+
+    done:false
+
+  };
+
+  $('notice').textContent='';
+
+  save();
+
+  render();
+
+  $('game').scrollIntoView({
+
+    behavior:'smooth',
+
+    block:'start'
+
+  });
+
+}
+
+// ========================================
+
+// クイズ描画
+
+// ========================================
+
+function render(){
+
+  const s=data.session;
+
+  $('game').hidden=!s||s.done;
+
+  $('result').hidden=!s||!s.done;
+
+  if(!s)return;
+
+  if(s.done){
+
+    result();
+
+    return;
+
+  }
+
+  const q=s.qs[s.i];
+
+  const w=get(q.id);
+
+  const locked=q.answer!==null;
+
+  $('position').textContent=
+
+    `${s.i+1}/${s.qs.length}`;
+
+  $('score').textContent=s.score;
+
+  $('streak').textContent=s.run;
+
+  $('bar').max=s.qs.length;
+
+  $('bar').value=s.i+Number(locked);
+
+  $('direction').textContent=q.m
+
+    ?'語句から正しい意味を選択'
+
+    :'意味から正しい語句を選択';
+
+  $('prompt').textContent=w[q.m?1:2];
+
+  $('choices').replaceChildren();
+
+  q.opts.forEach((id,i)=>{
+
+    const b=node('button','','choice');
+
+    b.append(
+
+      node('span','ABCD'[i],'letter'),
+
+      node('span',get(id)[q.m?2:1])
+
+    );
+
+    b.disabled=locked;
+
+    if(locked&&id===q.id){
+
+      b.classList.add('good');
+
+    }else if(locked&&id===q.answer){
+
+      b.classList.add('bad');
+
+    }
+
+    b.onclick=()=>answer(id);
+
+    $('choices').append(b);
+
+  });
+
+  $('feedback').hidden=!locked;
+
+  if(locked){
+
+    let ok=q.answer===q.id;
+
+    $('feedback').className=
+
+      'feedback '+(ok?'good':'bad');
+
+    $('feedback').textContent=
+
+      `${ok?'✓ 正解':'× 不正解'}｜No.${w[0]} ${w[1]}\n${w[2]}`;
+
+  }
+
+  $('next').disabled=!locked;
+
+  $('next').textContent=
+
+    s.i===s.qs.length-1
+
+      ?'結果を見る':'次の問題 →';
+
+}
+
+// ========================================
+
+// 回答・採点・記録
+
+// ========================================
+
+function answer(id){
+
+  const s=data.session;
+
+  if(!s||s.done)return;
+
+  const q=s.qs[s.i];
+
+  if(q.answer!==null||!q.opts.includes(id))return;
+
+  q.answer=id;
+
+  const ok=id===q.id;
+
+  const r=rec(q.id,q.m);
+
+  r.n++;
+
+  if(ok){
+
+    r.c++;
+
+    r.run++;
+
+    s.score++;
+
+    s.run++;
+
+    s.best=Math.max(s.best,s.run);
+
+    data.best=Math.max(data.best,s.run);
+
+  }else{
+
+    r.run=0;
+
+    s.run=0;
+
+  }
+
+  data.records[q.id+'-'+q.m]=r;
+
+  dashboard();
+
+  render();
+
+}
+
+function next(){
+
+  const s=data.session;
+
+  if(!s||s.done||
+
+    s.qs[s.i].answer===null)return;
+
+  if(s.i===s.qs.length-1){
+
+    s.done=true;
+
+    data.history.unshift({
+
+      date:Date.now(),
+
+      score:s.score,
+
+      total:s.qs.length
+
+    });
+
+    data.history=data.history.slice(0,100);
+
+  }else{
+
+    s.i++;
+
+  }
+
+  dashboard();
+
+  render();
+
+}
+
+function wrong(){
+
+  return data.session.qs
+
+    .filter(q=>q.answer!==q.id)
+
+    .map(q=>q.id);
+
+}
+
+// ========================================
+
+// 結果表示・復習
+
+// ========================================
+
+function result(){
+
+  const s=data.session;
+
+  $('finalScore').textContent=
+
+    Math.round(s.score/s.qs.length*100)+'%';
+
+  $('resultText').textContent=
+
+    `${s.qs.length}問中 ${s.score}問正解 ｜ 最高連続 ${s.best}問`;
+
+  $('review').disabled=!wrong().length;
+
+  $('reviewList').replaceChildren();
+
+  for(const id of wrong()){
+
+    const w=get(id);
+
+    const el=node('div','','item');
+
+    el.append(
+
+      node('b',`No.${id} ${w[1]}`),
+
+      node('div',w[2])
+
+    );
+
+    $('reviewList').append(el);
+
+  }
+
+  if(!wrong().length){
+
+    $('reviewList').append(
+
+      node('p',
+
+        '全問正解！ 逆方向のモードでも確認してみましょう。')
+
+    );
+
+  }
+
+}
+
+// ========================================
+
+// ボタン・設定
+
+// ========================================
+
+for(const id of ['mode','range','count','filter']){
+
+  $(id).value=data.settings[id];
+
+  $(id).onchange=()=>{
+
+    data.settings=settings();
+
+    save();
+
+  };
+
+}
+
+$('start').onclick=()=>start();
+
+$('next').onclick=next;
+
+$('retry').onclick=()=>
+
+  start(data.session.qs.map(q=>q.id));
+
+$('review').onclick=()=>start(wrong());
+
+$('search').oninput=dictionary;
+
+// 学習記録リセット
+
+$('reset').onclick=()=>{
+
+  if(confirm('このブラウザの学習記録をすべて消去しますか？')){
+
+    data=fresh();
+
+    for(const id of Object.keys(data.settings)){
+
+      $(id).value=data.settings[id];
+
+    }
+
+    $('notice').textContent='記録をリセットしました。';
+
+    dashboard();
+
+    render();
+
+  }
+
+};
+
+// 学習記録のバックアップ
+
+$('export').onclick=()=>{
+
+  const url=URL.createObjectURL(
+
+    new Blob(
+
+      [JSON.stringify(data,null,2)],
+
+      {type:'application/json'}
+
+    )
+
+  );
+
+  const a=document.createElement('a');
+
+  a.href=url;
+
+  a.download='wordlab-records.json';
+
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+};
+
+// キーボード操作
+
+document.addEventListener('keydown',e=>{
+
+  if(e.repeat||
+
+    ['INPUT','SELECT','TEXTAREA','BUTTON','SUMMARY']
+
+      .includes(e.target.tagName)||
+
+    $('game').hidden)return;
+
+  if(/^[1-4]$/.test(e.key)){
+
+    $('choices')
+
+      .children[Number(e.key)-1]?.click();
+
+  }
+
+  if(e.key==='Enter'){
+
+    e.preventDefault();
+
+    next();
+
+  }
+
+});
+
+// 起動・途中から再開
+
+dashboard();
+
+render();
+
+</script>
+
+</body>
+
+</html>
